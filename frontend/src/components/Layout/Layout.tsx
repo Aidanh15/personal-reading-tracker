@@ -1,6 +1,6 @@
 import { ReactNode } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { BookOpenIcon, MagnifyingGlassIcon, HomeIcon, SparklesIcon } from '@heroicons/react/24/outline';
+import { ArrowDownTrayIcon, BookOpenIcon, MagnifyingGlassIcon, HomeIcon, SparklesIcon } from '@heroicons/react/24/outline';
 import SearchBar from '../UI/SearchBar';
 import { SearchFilters } from '../../types';
 
@@ -12,6 +12,7 @@ const navigation = [
   { label: 'Dashboard', path: '/', icon: HomeIcon },
   { label: 'Search', path: '/search', icon: MagnifyingGlassIcon },
   { label: 'Review', path: '/review', icon: SparklesIcon },
+  { label: 'Export', path: '/export', icon: ArrowDownTrayIcon },
 ];
 
 function Layout({ children }: LayoutProps) {

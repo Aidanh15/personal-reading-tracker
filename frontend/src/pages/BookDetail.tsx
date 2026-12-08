@@ -1,7 +1,8 @@
 
 import { useParams, useNavigate } from 'react-router-dom';
 import { useEffect, useState } from 'react';
-import { ArrowLeftIcon } from '@heroicons/react/24/outline';
+import { ArrowDownTrayIcon, ArrowLeftIcon } from '@heroicons/react/24/outline';
+import { exportUrl } from './Export';
 import { useBooks } from '../contexts/BooksContext';
 import { useHighlights } from '../contexts/HighlightsContext';
 import { Book, Highlight, HighlightFormData, ProgressUpdateData } from '../types';
@@ -102,10 +103,19 @@ function BookDetail() {
         >
           <ArrowLeftIcon className="h-4 w-4" />
         </Button>
-        <div>
+        <div className="min-w-0 flex-1">
           <h1 className="text-2xl font-bold text-gray-900">{book.title}</h1>
           <p className="text-gray-600">by {book.authors.join(', ')}</p>
         </div>
+        <a
+          href={exportUrl('markdown', book.id)}
+          download
+          className="btn-secondary inline-flex shrink-0 items-center gap-2"
+          title="Download this book's highlights, rating, progress and review as Markdown"
+        >
+          <ArrowDownTrayIcon className="h-4 w-4" />
+          <span className="hidden sm:inline">Export</span>
+        </a>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
