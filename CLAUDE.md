@@ -9,7 +9,7 @@ Personal reading dashboard: reading plan, progress tracking, Kindle highlights, 
 ## Stack
 
 - `backend/`: Express + TypeScript + better-sqlite3. Routes are in `src/routes/` (books, highlights, review, search, covers), SQL in `src/database/queries/`, schema in `src/database/schema.sql`, migrations in `src/database/migrations.ts`.
-- `frontend/`: React 18 + Vite + Tailwind + react-router. Pages are in `src/pages/` (Dashboard, BookDetail, Review, SearchPage). The master reading plan is in `src/data/readingPlan.ts`.
+- `frontend/`: React 18 + Vite + Tailwind + react-router. Pages are in `src/pages/` (Dashboard, BookDetail, Review, SearchPage, Export). The master reading plan is in `src/data/readingPlan.ts`.
 - In production, the backend serves the built frontend from a single container on port 3003 (mapped to host port 3004).
 
 ## Deploying
@@ -62,7 +62,7 @@ On a completed book, "Discuss with Claude" opens a chat (`/books/:id/discuss/:di
 
 Changes committed but not yet live (clear this list after each `scripts/redeploy.sh`):
 
-- (none)
+- Data export (`feature/data-export`, image `personal-reading-tracker:152c931`): `GET /api/export?format=markdown|json[&bookId=]` (`services/dataExport.ts`), Export page in the nav, per-book Export button. Read-only.
 
 ## Backlog (ideas, not started)
 
