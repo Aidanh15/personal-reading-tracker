@@ -13,6 +13,7 @@ import { booksRouter } from './routes/books';
 import { highlightsRouter } from './routes/highlights';
 import { reviewRouter } from './routes/review';
 import { searchRouter } from './routes/search';
+import { exportRouter } from './routes/export';
 import { bookDiscussionsRouter, claudeRouter, discussionsRouter } from './routes/discussions';
 import { getLastClippingsSync, startClippingsSync, syncClippingsFolder } from './services/clippingsSync';
 
@@ -233,6 +234,7 @@ app.use('/api/books', booksRouter);
 app.use('/api/highlights', highlightsRouter);
 app.use('/api/review', reviewRouter);
 app.use('/api/search', searchRouter);
+app.use('/api/export', exportRouter);
 
 // Kindle highlight sync from the clippings.io export folder
 app.get('/api/sync/clippings', (_req, res) => {

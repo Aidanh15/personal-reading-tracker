@@ -9,6 +9,7 @@ import BookDetail from './pages/BookDetail'
 import Discussion from './pages/Discussion'
 import Review from './pages/Review'
 import SearchPage from './pages/SearchPage'
+import Export from './pages/Export'
 import ComponentDemo from './pages/ComponentDemo'
 import NotFound from './pages/NotFound'
 import { ToastContainer, OfflineIndicator } from './components/UI'
@@ -28,6 +29,7 @@ function AppContent() {
               <Route path="/books/:id/discuss/:discussionId" element={<Discussion />} />
               <Route path="/review" element={<Review />} />
               <Route path="/search" element={<SearchPage />} />
+              <Route path="/export" element={<Export />} />
               <Route path="/components" element={<ComponentDemo />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
